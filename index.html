@@ -142,8 +142,8 @@
 <div id="tip" role="tooltip"></div>
 
 <script>
-// Modalità iframe: ?g=attese | marche | italia mostra un solo grafico e comunica l'altezza alla pagina che lo ospita
-const EMBED = { attese: 'g-attese', farmacologica: 'g-farm', marche: 'g-marche', italia: 'g-italia' };
+// Modalità iframe: ?g=attese | farmacologica | settimane | marche | italia | mobilita mostra un solo grafico e comunica l'altezza alla pagina che lo ospita
+const EMBED = { attese: 'g-attese', farmacologica: 'g-farm', settimane: 'g-settimane', marche: 'g-marche', italia: 'g-italia', mobilita: 'g-mobilita' };
 const BASE = 'https://davidoffdado.github.io/ivg/';
 const scelto = EMBED[new URLSearchParams(location.search).get('g')];
 if (scelto) {
@@ -153,7 +153,7 @@ if (scelto) {
   new ResizeObserver(invia).observe(document.querySelector('main'));
   addEventListener('load', invia);
 } else {
-  const alt = { attese: 780, farmacologica: 800, marche: 980, italia: 1180 };
+  const alt = { attese: 780, farmacologica: 800, settimane: 820, marche: 980, italia: 1180, mobilita: 820 };
   Object.entries(EMBED).forEach(([nome, id]) => {
     const titolo = document.querySelector(`#${id} h2`).textContent.replace(/"/g, '&quot;');
     const codice =
