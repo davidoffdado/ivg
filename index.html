@@ -37,13 +37,20 @@
   .legenda span { display: inline-flex; align-items: center; gap: 6px; }
   .legenda i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .legenda i.q { border-radius: 2px; }
-  .interruttore { display: inline-flex; border: 1px solid var(--ink); margin: 0 0 12px; }
-  .interruttore button { font: 600 14px 'Barlow', sans-serif; background: #fff; color: var(--ink); border: 0; padding: 7px 14px; cursor: pointer; }
+  .interruttore { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--ink); margin: 0 0 12px; }
+  .interruttore button { font: 600 14px 'Barlow', sans-serif; background: #fff; color: var(--ink); border: 0; padding: 7px 14px; cursor: pointer; text-align: left; flex: 1 1 auto; }
   .interruttore button[aria-pressed="true"] { background: var(--ink); color: #fff; }
   .interruttore button:focus-visible { outline: 2px solid var(--rosso); outline-offset: 2px; }
   .cifra { font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 20px; }
   #tip { position: fixed; pointer-events: none; background: #fff; border: 1px solid var(--grid); box-shadow: 0 4px 14px rgba(0,0,0,.08);
-         padding: 8px 10px; font-size: 14px; line-height: 1.35; max-width: 260px; opacity: 0; transition: opacity .1s; z-index: 10; }
+         padding: 8px 10px; font-size: 14px; line-height: 1.35; max-width: min(260px, calc(100vw - 16px)); opacity: 0; transition: opacity .1s; z-index: 10; }
+  #g-italia svg, #g-marche svg { overflow: hidden; }
+  .incorpora { margin-top: 14px; font-size: 14px; }
+  .incorpora textarea { width: 100%; height: 92px; font: 12.5px/1.4 ui-monospace, Consolas, monospace; color: var(--ink2); border: 1px solid var(--grid); padding: 8px; resize: vertical; margin-top: 6px; }
+  .incorpora button { font: 600 13px 'Barlow', sans-serif; background: #fff; border: 1px solid var(--ink); padding: 5px 10px; cursor: pointer; margin-top: 4px; }
+  body.embed main { padding: 4px 8px 8px; max-width: none; }
+  body.embed h1, body.embed .metodo, body.embed .incorpora, body.embed section.grafico:not(.attivo) { display: none; }
+  body.embed section.grafico { margin: 0; }
   #tip b { display: block; margin-bottom: 2px; }
   #tip .r { display: flex; justify-content: space-between; gap: 14px; color: var(--ink2); }
   #tip .r span:last-child { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -55,7 +62,7 @@
   summary { cursor: pointer; color: var(--ink2); font-weight: 600; }
   table { border-collapse: collapse; width: 100%; margin-top: 8px; font-variant-numeric: tabular-nums; }
   th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
-  th:first-child, td:first-child { text-align: left; }
+  th:first-child, td:first-child { text-align: left; flex: 1 1 auto; }
   th { color: var(--ink2); font-weight: 600; }
   .metodo { background: var(--soft); padding: 18px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 48px; }
   .metodo h3 { margin: 0 0 6px; font-size: 15px; color: var(--ink); text-transform: uppercase; letter-spacing: .05em; }
@@ -84,8 +91,8 @@
     <h2>Nelle Marche la pillola abortiva è più lontana</h2>
     <p class="sub">Minuti in auto dal comune all'ospedale più vicino, senza traffico.</p>
     <div class="interruttore" role="group" aria-label="Tipo di struttura">
-      <button aria-pressed="true" data-k="A">Ospedale che fa IVG</button>
-      <button aria-pressed="false" data-k="B">Ospedale che fa IVG farmacologiche</button>
+      <button aria-pressed="true" data-k="B">Ospedale che fa IVG farmacologiche</button>
+      <button aria-pressed="false" data-k="A">Ospedale che fa IVG</button>
     </div>
     <div class="legenda" id="leg-marche"></div>
     <p class="sub" id="cifra-marche" style="margin:0 0 6px"></p>
@@ -98,15 +105,15 @@
     <p class="sub">Minuti in auto dal comune all'ospedale più vicino, senza traffico. Clicca su una regione per vederla da vicino.</p>
     <div class="comandi">
       <div class="interruttore" role="group" aria-label="Tipo di struttura">
-        <button aria-pressed="true" data-k="A">Ospedale che fa IVG</button>
-        <button aria-pressed="false" data-k="B">Ospedale che fa IVG farmacologiche</button>
+        <button aria-pressed="true" data-k="B">Ospedale che fa IVG farmacologiche</button>
+        <button aria-pressed="false" data-k="A">Ospedale che fa IVG</button>
       </div>
       <select id="sel-regione" aria-label="Regione"><option value="">Tutta Italia</option></select>
     </div>
     <div class="legenda" id="leg-italia"></div>
     <p class="sub" id="cifra-italia" style="margin:0 0 6px"></p>
     <div class="chart" style="position:relative"><span id="carica" class="nota">Carico la mappa…</span></div>
-    <p class="nota">Fonte: come sopra. Le percentuali sono calcolate sulle donne di 15-49 anni per sezione di censimento.</p>
+    <p class="nota">Fonte: elaborazione su dati ISS, punti IVG (dati 2024); ISTAT, censimento 2021; OpenStreetMap. È una stima: tempi in auto senza traffico calcolati con r5r, considerando anche le strutture delle regioni confinanti. Le percentuali sono calcolate sulle donne di 15-49 anni per sezione di censimento. "Farmacologiche": strutture con almeno una IVG farmacologica nel 2024. In alcune regioni, come Toscana e Lazio, la pillola si somministra anche in ambulatori e consultori non sempre presenti nei dati ISS: lì le distanze possono essere sovrastimate.</p>
   </section>
 
   <section class="grafico" id="g-mobilita">
@@ -128,6 +135,31 @@
 <div id="tip" role="tooltip"></div>
 
 <script>
+// Modalità iframe: ?g=attese | marche | italia mostra un solo grafico e comunica l'altezza alla pagina che lo ospita
+const EMBED = { attese: 'g-attese', marche: 'g-marche', italia: 'g-italia' };
+const BASE = 'https://davidoffdado.github.io/ivg/';
+const scelto = EMBED[new URLSearchParams(location.search).get('g')];
+if (scelto) {
+  document.body.classList.add('embed');
+  document.getElementById(scelto).classList.add('attivo');
+  const invia = () => parent.postMessage({ ivgAltezza: Math.ceil(document.querySelector('main').getBoundingClientRect().height), ivgGrafico: scelto }, '*');
+  new ResizeObserver(invia).observe(document.querySelector('main'));
+  addEventListener('load', invia);
+} else {
+  const alt = { attese: 780, marche: 980, italia: 1180 };
+  Object.entries(EMBED).forEach(([nome, id]) => {
+    const titolo = document.querySelector(`#${id} h2`).textContent.replace(/"/g, '&quot;');
+    const codice =
+`<iframe id="ivg-${nome}" src="${BASE}?g=${nome}" title="${titolo}" width="100%" height="${alt[nome]}" style="border:0;width:100%" scrolling="no" loading="lazy"></iframe>
+<script>addEventListener("message",function(e){if(e.data&&e.data.ivgGrafico==="${id}"){document.getElementById("ivg-${nome}").style.height=e.data.ivgAltezza+"px"}});<\/script>`;
+    const box = document.createElement('details');
+    box.className = 'incorpora';
+    box.innerHTML = '<summary>Codice per incorporare</summary><textarea readonly></textarea><button type="button">Copia</button>';
+    box.querySelector('textarea').value = codice;
+    box.querySelector('button').onclick = e => { navigator.clipboard.writeText(codice); e.target.textContent = 'Copiato'; };
+    document.getElementById(id).appendChild(box);
+  });
+}
 const C = { rosso: '#d21e36', blu: '#006ab3', grigio: '#cfd2d6', ink: '#111827', ink2: '#4b5563', grid: '#e5e7eb', bg: '#ffffff' };
 const fmt = v => v == null ? 'n.d.' : v.toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
 const num = v => v.toLocaleString('it-IT');
@@ -135,9 +167,13 @@ const tip = d3.select('#tip');
 function mostra(ev, html) {
   tip.html(html).style('opacity', 1);
   const t = tip.node().getBoundingClientRect();
+  const W = document.documentElement.clientWidth, H = innerHeight;
   let x = ev.clientX + 14, y = ev.clientY + 14;
-  if (x + t.width > innerWidth - 8) x = ev.clientX - t.width - 14;
-  if (y + t.height > innerHeight - 8) y = ev.clientY - t.height - 14;
+  if (x + t.width > W - 8) x = ev.clientX - t.width - 14;
+  if (y + t.height > H - 8) y = ev.clientY - t.height - 14;
+  // su schermi stretti il tooltip non deve mai uscire dai bordi
+  x = Math.max(8, Math.min(x, W - t.width - 8));
+  y = Math.max(8, Math.min(y, H - t.height - 8));
   tip.style('left', x + 'px').style('top', y + 'px');
 }
 const nascondi = () => tip.style('opacity', 0);
@@ -207,7 +243,7 @@ Promise.all([
   const svg = d3.select('#g-marche .chart').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
   const com = svg.append('g').selectAll('path').data(geo.features).join('path').attr('d', path)
     .attr('stroke', '#fff').attr('stroke-width', 0.6);
-  let k = 'A';
+  let k = 'B';
   const tipCom = (ev, f) => { const p = f.properties; mostra(ev, `<b>${p.comune}</b>${riga('Ospedale che fa IVG', p.A + ' min')}${riga('Con farmacologica', p.B + ' min')}<div style="color:#6b7280;margin-top:4px">Più vicino: ${(k === 'A' ? p.A_str : p.B_str).toLowerCase()}</div>`); };
   com.on('mousemove', tipCom).on('mouseleave', nascondi).on('touchstart', ev => tipCom(ev.touches[0], d3.select(ev.currentTarget).datum()), { passive: true });
   const pts = svg.append('g').selectAll('circle').data(str).join('circle')
@@ -257,7 +293,7 @@ Promise.all([
   tabella('#g-mobilita', [['Regione di residenza', d => d.regione], ['IVG fuori', d => fmt(d.ivg)], ['Spontanei fuori', d => fmt(d.spontanei)], ['Rapporto', d => d.rapporto.toLocaleString('it-IT')]], md);
 });
 // 5. Mappa Italia con zoom sulle regioni
-const titolo = s => s.toLowerCase().replace(/(^|[\s'(])\S/g, c => c.toUpperCase());
+const titolo = s => s.replace(/"+/g, '"').toLowerCase().replace(/(^|[\s'(])\S/g, c => c.toUpperCase());
 Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.json'), d3.json('dati/italia_regioni.json')])
 .then(([topo, str, reg]) => {
   d3.select('#carica').remove();
@@ -277,7 +313,7 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
   const svg = box.append('svg').attr('viewBox', `0 0 ${W} ${H}`);
   const torna = box.append('button').attr('id', 'torna').text('← Tutta Italia');
   const g = svg.append('g');
-  let k = 'A', sel = null;
+  let k = 'B', sel = null;
 
   const com = g.append('g').selectAll('path').data(comuni).join('path').attr('d', path)
     .attr('stroke', '#fff').attr('stroke-width', 0).attr('vector-effect', 'non-scaling-stroke');
@@ -317,7 +353,8 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
     g.transition().duration(650).attr('transform', t.toString());
     pts.transition().duration(650).attr('r', (sel ? 5.5 : 2.6) / t.k);
     com.attr('stroke-width', sel ? 0.4 : 0);
-    ov.attr('fill', f => sel && f.properties.COD_REG !== sel ? 'rgba(255,255,255,.75)' : 'transparent')
+    // con lo zoom le altre regioni diventano grigie e piatte: restano cliccabili ma non coprono più la regione scelta
+    ov.attr('fill', f => sel && f.properties.COD_REG !== sel ? '#eceae6' : 'transparent')
       .style('pointer-events', f => sel && f.properties.COD_REG === sel ? 'none' : 'all');
     pts.style('pointer-events', sel ? 'all' : 'none').raise();
     torna.style('display', sel ? 'block' : 'none');
@@ -333,7 +370,7 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
     d3.selectAll('#g-italia .interruttore button').attr('aria-pressed', function () { return this.dataset.k === k; });
     disegna();
   });
-  pts.raise(); zoom(null);
+  pts.raise(); zoom(+new URLSearchParams(location.search).get("r") || null);
 });
 addEventListener('scroll', nascondi, { passive: true });
 </script>
