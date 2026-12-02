@@ -80,6 +80,13 @@
     <p class="nota"></p>
   </section>
 
+  <section class="grafico" id="g-farm">
+    <h2>Nelle Marche la pillola abortiva si usa meno che in tutto il resto d'Italia</h2>
+    <p class="sub">Quota di IVG fatte con il metodo farmacologico (pillola), per regione, 2024. Media italiana: <span id="farm-ita"></span>.</p>
+    <div class="chart"></div>
+    <p class="nota">Fonte: elaborazione su dati ISS, IVG per struttura (2024), strutture con almeno una IVG. Le linee di indirizzo ministeriali del 2020 consentono il metodo farmacologico fino alla nona settimana.</p>
+  </section>
+
   <section class="grafico" id="g-settimane">
     <h2>In cinque territori oltre il 12% delle IVG avviene a 11-12 settimane</h2>
     <p class="sub">IVG fatte nelle ultime due settimane consentite, per regione, 2024. A quel punto si può fare solo l'intervento chirurgico: la pillola si usa fino alla nona settimana.</p>
@@ -136,7 +143,7 @@
 
 <script>
 // Modalità iframe: ?g=attese | marche | italia mostra un solo grafico e comunica l'altezza alla pagina che lo ospita
-const EMBED = { attese: 'g-attese', marche: 'g-marche', italia: 'g-italia' };
+const EMBED = { attese: 'g-attese', farmacologica: 'g-farm', marche: 'g-marche', italia: 'g-italia' };
 const BASE = 'https://davidoffdado.github.io/ivg/';
 const scelto = EMBED[new URLSearchParams(location.search).get('g')];
 if (scelto) {
@@ -146,7 +153,7 @@ if (scelto) {
   new ResizeObserver(invia).observe(document.querySelector('main'));
   addEventListener('load', invia);
 } else {
-  const alt = { attese: 780, marche: 980, italia: 1180 };
+  const alt = { attese: 780, farmacologica: 800, marche: 980, italia: 1180 };
   Object.entries(EMBED).forEach(([nome, id]) => {
     const titolo = document.querySelector(`#${id} h2`).textContent.replace(/"/g, '&quot;');
     const codice =
@@ -187,9 +194,11 @@ function tabella(sel, cols, rows) {
 }
 
 // Barre orizzontali: una serie, evidenza in rosso
-function barre(sel, dati, chiave, evid, tipHtml) {
-  const W = 720, rh = 26, m = { t: 4, r: 56, b: 24, l: 150 };
-  dati = dati.slice().sort((a, b) => b[chiave] - a[chiave]);
+function barre(sel, dati, chiave, evid, tipHtml, crescente) {
+  // larghezza reale del contenitore: su mobile il testo resta leggibile invece di rimpicciolirsi
+  const W = Math.max(320, Math.min(720, Math.round(document.querySelector(sel + ' .chart').clientWidth || 720)));
+  const rh = 26, m = { t: 4, r: 52, b: 24, l: W < 500 ? 104 : 150 };
+  dati = dati.slice().sort((a, b) => crescente ? a[chiave] - b[chiave] : b[chiave] - a[chiave]);
   const H = m.t + m.b + rh * dati.length;
   const svg = d3.select(sel + ' .chart').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
   const x = d3.scaleLinear().domain([0, d3.max(dati, d => d[chiave]) * 1.05]).nice().range([m.l, W - m.r]);
@@ -291,6 +300,14 @@ Promise.all([
       .on('touchstart', (e, d) => mostra(e.touches[0], html(d)), { passive: true });
   }
   tabella('#g-mobilita', [['Regione di residenza', d => d.regione], ['IVG fuori', d => fmt(d.ivg)], ['Spontanei fuori', d => fmt(d.spontanei)], ['Rapporto', d => d.rapporto.toLocaleString('it-IT')]], md);
+});
+// Quota farmacologica per regione (ISS 2024)
+d3.json('dati/farmacologica.json').then(({ regioni, italia }) => {
+  d3.select('#farm-ita').text(fmt(italia.pct_farm));
+  // ordine crescente: la regione con la quota più bassa in cima
+  barre('#g-farm', regioni, 'pct_farm', d => d.regione === 'Marche', d =>
+    `<b>${d.regione}</b>${riga('IVG farmacologiche', fmt(d.pct_farm))}${riga('Strutture che fanno IVG', num(d.strutture))}${riga('di cui senza farmacologica', num(d.zero_farm))}${riga('IVG nel 2024', num(d.ivg))}`, true);
+  tabella('#g-farm', [['Regione', d => d.regione], ['Farmacologiche', d => fmt(d.pct_farm)], ['Strutture', d => d.strutture], ['Senza farmacologica', d => d.zero_farm]], regioni);
 });
 // 5. Mappa Italia con zoom sulle regioni
 const titolo = s => s.replace(/"+/g, '"').toLowerCase().replace(/(^|[\s'(])\S/g, c => c.toUpperCase());
