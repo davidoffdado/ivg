@@ -81,15 +81,15 @@
   </section>
 
   <section class="grafico" id="g-farm">
-    <h2>Nelle Marche la pillola abortiva si usa meno che in tutto il resto d'Italia</h2>
-    <p class="sub">Quota di IVG fatte con il metodo farmacologico (pillola), per regione, 2024. Media italiana: <span id="farm-ita"></span>.</p>
+    <h2>Nelle Marche il metodo farmacologico si usa meno che in tutto il resto d'Italia</h2>
+    <p class="sub">Quota di IVG fatte con il metodo farmacologico per regione nel 2024. Media italiana: <span id="farm-ita"></span>.</p>
     <div class="chart"></div>
-    <p class="nota">Fonte: elaborazione su dati ISS, IVG per struttura (2024). Comprende tutte le strutture che hanno fatto almeno una IVG: ospedali, case di cura, ambulatori e consultori. I totali coincidono con quelli ISTAT per regione. Le linee di indirizzo ministeriali del 2020 consentono il metodo farmacologico fino alla nona settimana.</p>
+    <p class="nota">Fonte: elaborazione su dati ISS, IVG per struttura. Comprende tutte le strutture che hanno fatto almeno una IVG: ospedali, case di cura, ambulatori e consultori. Le linee di indirizzo ministeriali del 2020 consentono il metodo farmacologico fino alla nona settimana. Le Marche, secondo la relazione del ministero sul 2023, sono l'unica regione che lo limita ancora alla settima.</p>
   </section>
 
   <section class="grafico" id="g-settimane">
     <h2>In cinque territori oltre il 12% delle IVG avviene a 11-12 settimane</h2>
-    <p class="sub">IVG fatte nelle ultime due settimane consentite, per regione, 2024. A quel punto si può fare solo l'intervento chirurgico: la pillola si usa fino alla nona settimana.</p>
+    <p class="sub">IVG fatte nelle ultime due settimane consentite, per regione, 2024. A quel punto si può fare solo l'intervento chirurgico: la pillola si usa al massimo fino alla nona settimana.</p>
     <div class="chart"></div>
     <p class="nota">Fonte: elaborazione su dati ISTAT, Interruzioni volontarie della gravidanza (2024). Percentuali sulle IVG con settimane indicate.</p>
   </section>
@@ -108,30 +108,30 @@
   </section>
 
   <section class="grafico" id="g-italia">
-    <h2>Quanto è lontano l'ospedale, comune per comune</h2>
-    <p class="sub">Minuti in auto dal comune all'ospedale più vicino, senza traffico. Clicca su una regione per vederla da vicino.</p>
+    <h2>Quanto è lontana la struttura, comune per comune</h2>
+    <p class="sub">Minuti in auto dal comune alla struttura più vicina, senza traffico.</p>
     <div class="comandi">
       <div class="interruttore" role="group" aria-label="Tipo di struttura">
-        <button aria-pressed="true" data-k="B">Ospedale che fa IVG farmacologiche</button>
-        <button aria-pressed="false" data-k="A">Ospedale che fa IVG</button>
+        <button aria-pressed="true" data-k="B">Struttura che fa IVG farmacologiche</button>
+        <button aria-pressed="false" data-k="A">Struttura che fa IVG</button>
       </div>
       <select id="sel-regione" aria-label="Regione"><option value="">Tutta Italia</option></select>
     </div>
     <div class="legenda" id="leg-italia"></div>
     <p class="sub" id="cifra-italia" style="margin:0 0 6px"></p>
     <div class="chart" style="position:relative"><span id="carica" class="nota">Carico la mappa…</span></div>
-    <p class="nota">Fonte: elaborazione su dati ISS, punti IVG (dati 2024); ISTAT, censimento 2021; OpenStreetMap. È una stima: tempi in auto senza traffico calcolati con r5r, considerando anche le strutture delle regioni confinanti. Le percentuali sono calcolate sulle donne di 15-49 anni per sezione di censimento. "Farmacologiche": strutture con almeno una IVG farmacologica nel 2024. Tra le strutture ci sono anche case di cura, ambulatori e consultori che fanno IVG: in Toscana, Emilia-Romagna e Lazio la pillola si dà spesso in un ambulatorio o in un consultorio diverso dall'ospedale, che sulla mappa compare come punto a sé.</p>
+    <p class="nota">Fonte: elaborazione su dati ISS (2024), ISTAT e OpenStreetMap. È una stima dei tempi in auto senza traffico, considerando anche le strutture delle regioni confinanti. Le percentuali sono calcolate sulle donne di 15-49 anni per sezione di censimento. Per "Farmacologiche" si intendono le strutture con almeno una IVG farmacologica nel 2024. In Toscana, Emilia-Romagna e Lazio la pillola si dà spesso in ambulatori o consultori, che compaiono come punti a sé.</p>
   </section>
 
   <section class="grafico" id="g-mobilita">
-    <h2>Da Veneto, Marche e Basilicata si va fuori regione per abortire</h2>
-    <p class="sub">Residenti che abortiscono in un'altra regione, 2023-2024. Gli aborti spontanei, che non si programmano, servono da confronto.</p>
+    <h2>In Veneto, Marche e Basilicata le IVG fuori regione superano di molto gli aborti spontanei fuori regione</h2>
+    <p class="sub">Residenti che abortiscono in un'altra regione, 2023-2024.</p>
     <div class="legenda">
       <span><i style="background:var(--rosso)"></i>Interruzioni volontarie</span>
-      <span><i style="background:var(--blu)"></i>Aborti spontanei (confronto)</span>
+      <span><i style="background:var(--blu)"></i>Aborti spontanei</span>
     </div>
     <div class="chart"></div>
-    <p class="nota">Fonte: elaborazione su dati ISTAT, IVG per residenza e luogo dell'intervento; dimissioni per aborto spontaneo per residenza e luogo (2023-2024).</p>
+    <p class="nota">Fonte: elaborazione su dati ISTAT (2023-2024). Gli aborti spontanei, che non si programmano, servono da confronto.</p>
   </section>
 
   <div class="metodo">
@@ -278,13 +278,13 @@ Promise.all([
     geo.features.map(f => f.properties).sort((a, b) => b.B - a.B));
 
   // 4. Mobilità: dumbbell
-  const md = mob.slice().sort((a, b) => b.rapporto - a.rapporto);
+  const md = mob.slice().sort((a, b) => (b.ivg - b.spontanei) - (a.ivg - a.spontanei));
   {
     const W = 720, rh = 26, m = { t: 6, r: 24, b: 24, l: 150 }, H = m.t + m.b + rh * md.length;
     const svg = d3.select('#g-mobilita .chart').append('svg').attr('viewBox', `0 0 ${W} ${H}`);
     const x = d3.scaleLinear().domain([0, d3.max(md, d => Math.max(d.ivg, d.spontanei))]).nice().range([m.l, W - m.r]);
     const y = d3.scalePoint().domain(md.map(d => d.regione)).range([m.t + rh / 2, H - m.b - rh / 2]);
-    const ev = d => d.rapporto > 2 && d.ivg > 10;
+    const ev = d => d.ivg - d.spontanei > 7;
     svg.append('g').selectAll('line').data(x.ticks(6)).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', C.grid);
     svg.append('g').attr('class', 'asse').attr('transform', `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).ticks(6).tickSize(0).tickFormat(d => d + '%')).call(g => g.select('.domain').remove()).selectAll('text').attr('dy', '1.1em');
@@ -335,7 +335,7 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
   const com = g.append('g').selectAll('path').data(comuni).join('path').attr('d', path)
     .attr('stroke', '#fff').attr('stroke-width', 0).attr('vector-effect', 'non-scaling-stroke');
   const tipCom = (ev, f) => { const p = f.properties; if (p.A == null) return;
-    mostra(ev, `<b>${p.comune}</b>${riga('Ospedale che fa IVG', p.A + ' min')}${riga('Con farmacologica', p.B + ' min')}<div style="color:#6b7280;margin-top:4px">Più vicino: ${titolo(k === 'A' ? p.A_str : p.B_str)}</div>`); };
+    mostra(ev, `<b>${p.comune}</b>${riga('Struttura che fa IVG', p.A + ' min')}${riga('Con farmacologica', p.B + ' min')}<div style="color:#6b7280;margin-top:4px">Più vicino: ${titolo(k === 'A' ? p.A_str : p.B_str)}</div>`); };
   com.on('mousemove', tipCom).on('mouseleave', nascondi).on('touchstart', ev => tipCom(ev.touches[0], d3.select(ev.currentTarget).datum()), { passive: true });
 
   g.append('path').datum(topojson.mesh(topo, topo.objects.regioni, (a, b) => a !== b)).attr('d', path)
@@ -348,7 +348,7 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
     .on('mouseleave', nascondi);
 
   const tipReg = (ev, f) => { const r = R.get(f.properties.COD_REG);
-    mostra(ev, `<b>${r.regione}</b>${riga('Oltre 30 min da un ospedale IVG', fmt(r.A30))}${riga('Oltre 30 min dalla pillola', fmt(r.B30))}<div style="color:#6b7280;margin-top:4px">Clicca per vedere i comuni</div>`); };
+    mostra(ev, `<b>${r.regione}</b>${riga('Oltre 30 min da una struttura IVG', fmt(r.A30))}${riga('Oltre 30 min dalla pillola', fmt(r.B30))}<div style="color:#6b7280;margin-top:4px">Clicca per vedere i comuni</div>`); };
   const ov = g.append('g').selectAll('path').data(regioni).join('path').attr('class', 'reg').attr('d', path)
     .on('mousemove', tipReg).on('mouseleave', nascondi)
     .on('click', (ev, f) => { nascondi(); zoom(f.properties.COD_REG); });
@@ -357,7 +357,7 @@ Promise.all([d3.json('dati/italia.topojson'), d3.json('dati/italia_strutture.jso
     com.attr('fill', f => f.properties[k] == null ? '#eee' : col(f.properties[k]));
     pts.attr('fill', d => (k === 'B' && d.farm === 0) ? '#fff' : C.ink).attr('stroke', d => (k === 'B' && d.farm === 0) ? C.ink : '#fff');
     const r = sel ? R.get(sel) : ITA, v = k === 'A' ? r.A30 : r.B30;
-    d3.select('#cifra-italia').html(`<span class="cifra">${fmt(v)}</span> delle donne di 15-49 anni ${sel ? 'in ' + r.regione : 'in Italia'} vive a più di 30 minuti ${k === 'A' ? 'da un ospedale che fa IVG' : 'da un ospedale che offre la pillola abortiva'}`);
+    d3.select('#cifra-italia').html(`<span class="cifra">${fmt(v)}</span> delle donne di 15-49 anni ${sel ? 'in ' + r.regione : 'in Italia'} vive a più di 30 minuti ${k === 'A' ? 'da una struttura che fa IVG' : 'da una struttura che offre la pillola abortiva'}`);
   }
   function zoom(cod) {
     sel = cod || null;
