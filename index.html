@@ -29,6 +29,8 @@
   h2 { font-family: 'Source Serif 4', serif; font-weight: 700; font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
   .sub { color: var(--ink2); font-size: 15.5px; margin: 0 0 14px; }
   .nota { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  /* firma in fondo alla nota di ogni grafico (via CSS: alcune note vengono riscritte dal codice dopo il caricamento) */
+  section.grafico > p.nota:last-of-type::after { content: " Grafico: David Ruffini."; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { font-family: 'Barlow', sans-serif; }
   .asse text { fill: var(--ink2); font-size: 13px; }
